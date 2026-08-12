@@ -2,7 +2,7 @@
 
 > [!WARNING]
 > THIS LIBRARY IS STILL VERY MUCH WIP, AKA IT IS NOT PRODUCTION READY.
-> USE AT YOUR OWN RIST!
+> USE AT YOUR OWN RISK!
 > CONTRIBUTIONS ARE WELCOME :)
 
 documentation is yet TBD, please check the test folder instead
