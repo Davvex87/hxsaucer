@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Welcome to hxsaucer!</h1>
+        <p>This example demonstrates how to use the JS <-> Haxe Bridge</p>
+        <hr>
+        <p>The Haxe code currently exposes the following functions:<p>
+        <ul>
+            <li>navigate(url: string)</li>
+            <li>mod_obj(objA: {})</li>
+            <li>add(a: number, b: number)</li>
+            <li>add_random(a: number, b: number)</li>
+            <li>add_object({ a: number, b: number })</li>
+            <li>divide(a: number, b: number)</li>
+            <li>divide_slow(a: number, b: number)</li>
+        </ul>
+        <p>You can use the JS console interface in the Dev-Tools to call them!</p>
+        <p>The following two variants of function invocation exist:</p>
+        <ul>
+            <li>await saucer.call("add", [10, 5]);</li>
+            <li>await saucer.exposed.add(10, 5);</li>
+        </ul>
+    </body>
+</html>

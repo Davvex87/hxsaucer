@@ -1,0 +1,167 @@
+<xml>
+
+	<!-- saucer needs C++23; suppress hxcpp's own -std=c++11 so our -std=c++23 (below) isn't overridden -->
+	<set name="HXCPP_NO_CPP11" value="1" if="linux"/>
+
+	<include name="${HXCPP}/build-tool/BuildCommon.xml"/>
+	
+	<set name="SAUCER" value="../vendor/saucer"/>
+	<set name="DEPS" value="${SAUCER}/build/_deps"/>
+
+	<files id="common">
+
+		<compilerflag value="-Iinclude"/>
+
+		<section if="linux">
+
+			<!-- saucer + its header-only dependencies need C++23, overriding hxcpp's default -std=c++11 -->
+			<compilerflag value="-std=c++23"/>
+
+			<compilerflag value="-DSAUCER_WEBKITGTK"/>
+
+			<compilerflag value="-I${SAUCER}/include"/>
+			<compilerflag value="-I${SAUCER}/include/saucer"/>
+			<compilerflag value="-I${SAUCER}/private/saucer"/>
+
+			<compilerflag value="-I${DEPS}/coco-src/include"/>
+			<compilerflag value="-I${DEPS}/coco-src/include/coco"/>
+			<compilerflag value="-I${DEPS}/ereignis-src/include"/>
+			<compilerflag value="-I${DEPS}/flagpp-src/include"/>
+			<compilerflag value="-I${DEPS}/glaze-src/include"/>
+			<compilerflag value="-I${DEPS}/lockpp-src/include"/>
+			<compilerflag value="-I${DEPS}/polo-src/include"/>
+			<compilerflag value="-I${DEPS}/rebind-src/include"/>
+			<compilerflag value="-I${DEPS}/ereignis-src/include"/>
+			<compilerflag value="-I${DEPS}/ereignis-src/include"/>
+			<!--
+			<compilerflag value="-I../vendor/coco/include"/>
+			<compilerflag value="-I../vendor/coco/include/coco"/>
+			<compilerflag value="-I../vendor/ereignis/include"/>
+			<compilerflag value="-I../vendor/rebind/include"/>
+			<compilerflag value="-I../vendor/flagpp/include"/>
+			<compilerflag value="-I../vendor/polo/include"/>
+			<compilerflag value="-I../vendor/lockpp/include"/>
+			<compilerflag value="-I../vendor/glaze/include"/>
+			-->
+
+			<!-- webkitgtk-6.0 stack, resolved via "pkg-config cflags" for gtk4, libadwaita-1, json-glib-1.0, webkitgtk-6.0 -->
+			 
+			<compilerflag value="-I/usr/include/libadwaita-1"/>
+			<compilerflag value="-I/usr/include/appstream"/>
+			<compilerflag value="-I/usr/include/json-glib-1.0"/>
+			<compilerflag value="-I/usr/include/webkitgtk-6.0"/>
+			<compilerflag value="-I/usr/include/gtk-4.0"/>
+			<compilerflag value="-I/usr/include/pango-1.0"/>
+			<compilerflag value="-I/usr/include/fribidi"/>
+			<compilerflag value="-I/usr/include/harfbuzz"/>
+			<compilerflag value="-I/usr/include/gdk-pixbuf-2.0"/>
+			<compilerflag value="-I/usr/include/glycin-2"/>
+			<compilerflag value="-I/usr/include/cairo"/>
+			<compilerflag value="-I/usr/include/freetype2"/>
+			<compilerflag value="-I/usr/include/libpng16"/>
+			<compilerflag value="-I/usr/include/pixman-1"/>
+			<compilerflag value="-I/usr/include/graphene-1.0"/>
+			<compilerflag value="-I/usr/lib/graphene-1.0/include"/>
+			<compilerflag value="-I/usr/include/libsoup-3.0"/>
+			<compilerflag value="-I/usr/include/libmount"/>
+			<compilerflag value="-I/usr/include/blkid"/>
+			<compilerflag value="-I/usr/include/glib-2.0"/>
+			<compilerflag value="-I/usr/lib/glib-2.0/include"/>
+			<compilerflag value="-I/usr/include/sysprof-6"/>
+			<compilerflag value="-mfpmath=sse"/>
+			<compilerflag value="-msse"/>
+			<compilerflag value="-msse2"/>
+			<compilerflag value="-pthread"/>
+
+			<compilerflag value="-Wno-attributes=sc::"/>
+			<compilerflag value="-Wno-unknown-attributes"/>
+
+		</section>
+
+		<file name="common/ExternalInterface.cpp"/>
+		<file name="common/SaucerApplicationInterface.cpp"/>
+		<file name="common/SaucerWindowInterface.cpp"/>
+		<file name="common/SaucerWebviewInterface.cpp"/>
+
+		<section if="linux">
+
+			<!-- saucer core -->
+			<file name="${SAUCER}/src/error.cpp"/>
+			<file name="${SAUCER}/src/error.impl.cpp"/>
+			<file name="${SAUCER}/src/request.cpp"/>
+			<file name="${SAUCER}/src/module/unstable.cpp"/>
+			<file name="${SAUCER}/src/app.cpp"/>
+			<file name="${SAUCER}/src/window.cpp"/>
+			<file name="${SAUCER}/src/webview.cpp"/>
+			<file name="${SAUCER}/src/smartview.cpp"/>
+			<file name="${SAUCER}/src/webview.impl.cpp"/>
+
+			<!-- glaze serializer -->
+			<file name="${SAUCER}/src/glaze.request.cpp"/>
+			<file name="${SAUCER}/src/glaze.serializer.cpp"/>
+
+			<!-- webkitgtk backend -->
+			<file name="${SAUCER}/src/gtk.app.cpp"/>
+			<file name="${SAUCER}/src/gtk.app.impl.cpp"/>
+			<file name="${SAUCER}/src/gtk.error.cpp"/>
+			<file name="${SAUCER}/src/gtk.icon.cpp"/>
+			<file name="${SAUCER}/src/gtk.window.cpp"/>
+			<file name="${SAUCER}/src/gtk.window.impl.cpp"/>
+			<file name="${SAUCER}/src/wkg.navigation.cpp"/>
+			<file name="${SAUCER}/src/wkg.permission.cpp"/>
+			<file name="${SAUCER}/src/wkg.scheme.cpp"/>
+			<file name="${SAUCER}/src/wkg.scheme.impl.cpp"/>
+			<file name="${SAUCER}/src/wkg.url.cpp"/>
+			<file name="${SAUCER}/src/wkg.webview.cpp"/>
+			<file name="${SAUCER}/src/wkg.webview.impl.cpp"/>
+
+			<!-- coco (saucer's coroutine dependency, the only non-header-only one) -->
+			<file name="${DEPS}/coco-src/src/latch.cpp"/>
+			<file name="${DEPS}/coco-src/src/stray.cpp"/>
+
+		</section>
+
+	</files>
+
+	<set name="SLIBEXT" value=".lib" if="windows"/>
+	<set name="SLIBEXT" value=".a" unless="windows"/>
+	<set name="SLIBEXT" value=".so" if="webos"/>
+	
+	<set name="DEBUGEXTRA" value="-debug" if="fulldebug" />
+	
+	<target id="NDLL" output="${LIBPREFIX}hxsaucer${MSVC_LIB_VERSION}${DEBUGEXTRA}${LIBEXTRA}" tool="linker" toolid="${STD_MODULE_LINK}">
+		
+		<outdir name="../ndll/${BINDIR}"/>
+		<ext value=".ndll" if="windows || mac || linux"/>
+		<files id="common"/>
+
+		<!-- webkitgtk-6.0 stack, resolved via "pkg-config libs" for gtk4, libadwaita-1, json-glib-1.0, webkitgtk-6.0 -->
+		<lib name="-ladwaita-1" if="linux"/>
+		<lib name="-ljson-glib-1.0" if="linux"/>
+		<lib name="-lwebkitgtk-6.0" if="linux"/>
+		<lib name="-lgtk-4" if="linux"/>
+		<lib name="-lpangocairo-1.0" if="linux"/>
+		<lib name="-lpango-1.0" if="linux"/>
+		<lib name="-lharfbuzz" if="linux"/>
+		<lib name="-lgdk_pixbuf-2.0" if="linux"/>
+		<lib name="-lcairo-gobject" if="linux"/>
+		<lib name="-lcairo" if="linux"/>
+		<lib name="-lvulkan" if="linux"/>
+		<lib name="-lgraphene-1.0" if="linux"/>
+		<lib name="-lsoup-3.0" if="linux"/>
+		<lib name="-lgio-2.0" if="linux"/>
+		<lib name="-lgmodule-2.0" if="linux"/>
+		<lib name="-ljavascriptcoregtk-6.0" if="linux"/>
+		<lib name="-lgobject-2.0" if="linux"/>
+		<lib name="-lglib-2.0" if="linux"/>
+		<flag value="-pthread" if="linux"/>
+
+	</target>
+	
+	<target id="default">
+		
+		<target id="NDLL"/>
+		
+	</target>
+	
+</xml>

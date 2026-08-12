@@ -1,0 +1,4 @@
+-main Main
+-lib hxsaucer
+--cpp bin
+--resource index.html@index.html

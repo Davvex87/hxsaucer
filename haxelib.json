@@ -1,0 +1,12 @@
+{
+    "name": "hxsaucer",
+    "url": "https://github.com/Davvex87/hxsaucer",
+    "license": "MIT",
+    "tags": [],
+    "description": "Haxe cross-platform c++ portable desktop bindings for saucer.",
+    "version": "0.0.0",
+    "releasenote": "INDEV",
+    "contributors": ["Davvex87"],
+    "classPath": "source",
+    "dependencies": {}
+}
